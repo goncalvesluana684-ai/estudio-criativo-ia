@@ -2,7 +2,7 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: JSON.stringify({ error: 'Method Not Allowed' }) };
   }
-  const token = process.env.MP_ACCESS_TOKEN;
+  const token = process.env.MP_ACCESS_TOKEN || process.env.MP_ACCES_TOKEN;
   if (!token) {
     return { statusCode: 500, body: JSON.stringify({ error: 'MP_ACCESS_TOKEN não configurado na Netlify' }) };
   }
