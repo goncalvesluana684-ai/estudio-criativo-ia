@@ -1,6 +1,6 @@
 exports.handler = async (event) => {
   const id = event.queryStringParameters?.id;
-  const token = process.env.MP_ACCESS_TOKEN;
+  const token = process.env.MP_ACCESS_TOKEN || process.env.MP_ACCES_TOKEN;
   if (!id || !token) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Parâmetros ausentes' }) };
   }
